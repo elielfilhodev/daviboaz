@@ -1,13 +1,14 @@
 import { getAuthToken } from "@/lib/auth";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 type RequestOptions = RequestInit & {
   query?: Record<string, string | number | boolean | undefined>;
 };
 
 function buildUrl(path: string, query?: RequestOptions["query"]) {
-  const url = new URL(`${API_URL}${path}`);
+  const base = typeof window === "undefined" ? "http://localhost:3000" : window.location.origin;
+  const url = new URL(`${API_URL}${path}`, base);
   Object.entries(query ?? {}).forEach(([key, value]) => {
     if (value !== undefined && value !== "") url.searchParams.set(key, String(value));
   });

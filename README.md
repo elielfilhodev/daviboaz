@@ -8,7 +8,7 @@ Aplicação web moderna para Eliel e Adna organizarem o checklist completo do en
 - TypeScript
 - Tailwind CSS
 - shadcn/ui
-- Express.js
+- API Routes do Next.js
 - Prisma ORM
 - PostgreSQL via NeonDB
 - Zod para validação
@@ -20,9 +20,7 @@ Crie um arquivo `.env` na raiz:
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@HOST.neon.tech/enxoval?sslmode=require"
 APP_PASSWORD="sua-senha-familiar"
-NEXT_PUBLIC_API_URL="http://localhost:4000/api"
-PORT="4000"
-CORS_ORIGIN="http://localhost:3000"
+NEXT_PUBLIC_API_URL="/api"
 ```
 
 ## Instalação
@@ -35,27 +33,38 @@ npx prisma migrate dev
 
 ## Desenvolvimento
 
-Em um terminal, rode o backend:
-
-```bash
-npm run server
-```
-
-Em outro terminal, rode o frontend:
+Rode o projeto com:
 
 ```bash
 npm run dev
 ```
 
-Abra `http://localhost:3000`.
+Abra `http://localhost:3000`. O frontend e a API rodam juntos no Next.js.
 
 ## Build
 
 ```bash
 npm run build
-npm run server:start
 npm run start
 ```
+
+## Deploy na Vercel
+
+Este projeto não precisa de outra plataforma para backend. Suba o repositório na Vercel e configure as variáveis:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST.neon.tech/enxoval?sslmode=require"
+APP_PASSWORD="sua-senha-familiar"
+NEXT_PUBLIC_API_URL="/api"
+```
+
+Antes do primeiro uso, rode a migration apontando para o Neon:
+
+```bash
+npx prisma migrate deploy
+```
+
+Você também pode rodar `npx prisma migrate dev --name init` localmente com a `DATABASE_URL` do Neon para criar a primeira migration.
 
 ## API REST
 
