@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CreatedBy {
+  ELIEL
+  ADNA
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model Folder {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  icon        String?
+  createdBy   CreatedBy
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  categories  Category[]
+  items       ChecklistItem[]
+
+  @@index([createdBy])
+}
+
+model Category {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  order       Int             @default(0)
+  folderId    String
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  folder      Folder          @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  items       ChecklistItem[]
+
+  @@index([folderId])
+  @@index([order])
+}
+
+model ChecklistItem {
+  id                String    @id @default(cuid())
+  name              String
+  description       String?
+  desiredQuantity   Int       @default(1)
+  purchasedQuantity Int       @default(0)
+  completed         Boolean   @default(false)
+  priority          Priority  @default(MEDIUM)
+  createdBy         CreatedBy
+  notes             String?
+  productLink       String?
+  folderId          String
+  categoryId        String
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  folder            Folder    @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  category          Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([folderId])
+  @@index([categoryId])
+  @@index([completed])
+  @@index([priority])
+}
